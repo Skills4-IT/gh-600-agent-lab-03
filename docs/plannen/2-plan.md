@@ -15,8 +15,8 @@ Bepaal voor iedere vergoeding het goedkeuringsniveau op basis van het daadwerkel
 ## Stappen
 
 1. Voeg in `test/vergoeding.test.js` de onderstaande gerichte tests toe en controleer met `node --test test/vergoeding.test.js` dat de nieuwe verwachtingen voor `opbouw.goedkeuring` eerst falen.
-2. Exporteer in `src/vergoeding/tarieven.js` een constante `GOEDKEURING_MANAGER_BOVEN` met waarde `250`, uitgedrukt in euro's.
-3. Importeer de constante in `src/vergoeding/bereken.js`. Bepaal voor beide resultaatpaden eerst één keer de bestaande afgeronde `uitTeKeren`; voeg `goedkeuring` toe aan `opbouw` met `manager` als `uitTeKeren > GOEDKEURING_MANAGER_BOVEN` en anders `teamleider`. Behoud alle bestaande velden, maxima, validatie en afronding.
+2. Exporteer in `src/vergoeding/tarieven.js` een constante `GOEDKEURING_DREMPEL` met waarde `250`, uitgedrukt in euro's.
+3. Importeer de constante in `src/vergoeding/bereken.js`. Bepaal voor beide resultaatpaden eerst één keer de bestaande afgeronde `uitTeKeren`; voeg `goedkeuring` toe aan `opbouw` met `manager` als `uitTeKeren > GOEDKEURING_DREMPEL` en anders `teamleider`. Behoud alle bestaande velden, maxima, validatie en afronding.
 4. Voer de gerichte test opnieuw uit en vervolgens `npm run check` voor lint en de volledige testsuite. Vermeld in de implementatie-PR de wijzigingen, reden, uitvoer van `npm run check` en risico's.
 
 ## Tests
@@ -25,7 +25,8 @@ Voeg in `test/vergoeding.test.js` assertions toe voor zowel `uitTeKeren` als `op
 
 - Ov € 250,00 geeft € 250,00 en `teamleider`; ov € 250,01 geeft € 250,01 en `manager`.
 - Hotel € 300 geeft € 250,00 en `teamleider`; controleer ook `opbouw.afgetopt === true`.
-- Kilometerdeclaraties van 1 en 151 km geven respectievelijk € 0 en € 34,50, beide met `teamleider`, zodat ook het afzonderlijke kilometerpad is afgedekt.
+- Opleiding € 1.000 geeft € 1.000 en `manager`.
+- Kilometerdeclaraties van 1, 151 en 200 km geven respectievelijk € 0, € 34,50 en € 34,50, alle met `teamleider`, zodat ook het afzonderlijke kilometerpad en de kilometerbegrenzing zijn afgedekt.
 - Ov met € 250,004 en € 250,006 geeft na afronding respectievelijk € 250,00 en € 250,01, met `teamleider` en `manager`. Dit controleert dat de vergelijking de uitkering na afronding gebruikt.
 
 Laat de bestaande tests voor maxima, invoer en fouten ongewijzigd slagen.
