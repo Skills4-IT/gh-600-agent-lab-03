@@ -15,6 +15,21 @@ test('maximaal 150 kilometer per declaratie', () => {
   assert.equal(vergoedeKilometers(200), 150);
 });
 
+for (const [kilometers, verwacht, bedrag] of [
+  [1, 1, 0.23],
+  [10, 10, 2.3],
+  [149, 149, 34.27],
+  [150, 150, 34.5],
+  [151, 150, 34.5],
+]) {
+  test(`${kilometers} kilometer levert ${verwacht} vergoede kilometers op`, () => {
+    assert.equal(vergoedeKilometers(kilometers), verwacht);
+    const vergoeding = berekenVergoeding({ categorie: 'kilometers', kilometers });
+    assert.equal(vergoeding.opbouw.vergoedeKilometers, verwacht);
+    assert.equal(vergoeding.uitTeKeren, bedrag);
+  });
+}
+
 test('bedrag met een komma wordt goed gelezen', () => {
   assert.equal(parseBedrag('12,50'), 12.5);
 });
@@ -55,7 +70,7 @@ test('goedkeuring volgt het bedrag na aftopping per categorie', () => {
 });
 
 test('kilometervergoeding bevat het goedkeuringsniveau', () => {
-  for (const [kilometers, uitTeKeren] of [[1, 0], [151, 34.5], [200, 34.5]]) {
+  for (const [kilometers, uitTeKeren] of [[1, 0.23], [151, 34.5], [200, 34.5]]) {
     const resultaat = berekenVergoeding({ categorie: 'kilometers', kilometers });
     assert.equal(resultaat.uitTeKeren, uitTeKeren);
     assert.equal(resultaat.opbouw.goedkeuring, 'teamleider');
